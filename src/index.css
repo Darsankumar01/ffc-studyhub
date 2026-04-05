@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-primary: #6366f1;
+  --color-accent: #22d3ee;
+}
+
+:root {
+  --background: #0f172a;
+  --foreground: #f8fafc;
+  --card: rgba(30, 41, 59, 0.7);
+  --border: rgba(255, 255, 255, 0.1);
+  --muted: #94a3b8;
+  --gradient-start: #1e293b;
+  --gradient-end: #0f172a;
+}
+
+.light {
+  --background: #f1f5f9;
+  --foreground: #0f172a;
+  --card: rgba(255, 255, 255, 0.9);
+  --border: rgba(99, 102, 241, 0.1);
+  --muted: #64748b;
+  --gradient-start: #e2e8f0;
+  --gradient-end: #f1f5f9;
+}
+
+@layer base {
+  body {
+    @apply min-h-screen font-sans transition-colors duration-300;
+    background-color: var(--background);
+    color: var(--foreground);
+    background-image: radial-gradient(circle at top right, var(--gradient-start), var(--gradient-end));
+  }
+}
+
+@layer components {
+  .glass {
+    @apply backdrop-blur-xl border shadow-2xl transition-all duration-300;
+    background-color: var(--card);
+    border-color: var(--border);
+  }
+  
+  .neon-glow {
+    box-shadow: 0 0 15px rgba(99, 102, 241, 0.3);
+  }
+  
+  .neon-border {
+    @apply border transition-all duration-300;
+    border-color: rgba(99, 102, 241, 0.3);
+    box-shadow: 0 0 10px rgba(99, 102, 241, 0.1);
+  }
+  
+  .neon-border:hover {
+    border-color: var(--primary);
+  }
+
+  .btn-primary {
+    @apply bg-gradient-to-r from-primary to-accent text-white px-6 py-2 rounded-lg font-medium hover:opacity-90 transition-all active:scale-95 shadow-lg shadow-primary/20;
+  }
+
+  .input-field {
+    @apply rounded-lg px-4 py-2 focus:outline-none focus:ring-1 focus:ring-primary/50 transition-all;
+    background-color: var(--card);
+    border: 1px solid var(--border);
+  }
+  
+  .input-field:focus {
+    border-color: rgba(99, 102, 241, 0.5);
+  }
+  
+  .text-muted {
+    color: var(--muted);
+  }
+  
+  .subtle-card {
+    background-color: var(--card);
+    @apply border border-transparent hover:border-primary/20 transition-all duration-300;
+  }
+}
+
+.animated-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.blob {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(34, 211, 238, 0.1) 100%);
+  filter: blur(80px);
+  border-radius: 50%;
+  animation: move 20s infinite alternate;
+}
+
+@keyframes move {
+  from { transform: translate(-10%, -10%); }
+  to { transform: translate(20%, 20%); }
+}
